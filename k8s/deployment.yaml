@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hello-k8s-app
+  labels:
+    app: hello-k8s-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: hello-k8s-app
+  template:
+    metadata:
+      labels:
+        app: hello-k8s-app
+    spec:
+      containers:
+      - name: hello-k8s-container
+        image: <YOUR_ECR_IMAGE_URI>
+        ports:
+        - containerPort: 5000
